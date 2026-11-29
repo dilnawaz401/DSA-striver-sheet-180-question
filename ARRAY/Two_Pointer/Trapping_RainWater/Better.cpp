@@ -20,6 +20,7 @@ public:
         for(int i = 1; i < n; i++) {
             prefix[i] = max(prefix[i-1], height[i]);
         }
+        
 
         // Step 2: Calculate Suffix Maximum
         suffix[n-1] = height[n-1];
