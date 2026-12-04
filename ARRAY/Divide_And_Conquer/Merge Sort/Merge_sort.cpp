@@ -13,6 +13,7 @@ void merge(int a[], int l, int mid, int r)
     {
         if (a[i] < a[j])
         {
+            
             b[k] = a[i];
             i++;
         }
