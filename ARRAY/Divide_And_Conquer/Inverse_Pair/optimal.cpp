@@ -1,77 +1,89 @@
+
 class Solution {
 public:
 
-    int merge(vector<int>& nums, int low, int mid, int high) {
+    long long merge(vector<int>& a, int l, int mid, int r)
+    {
+        long long count = 0;
 
-        int cnt = 0;
-        int right = mid + 1;
+        // Step 1: Count Reverse Pairs
+        int j = mid + 1;
 
-        // Count reverse pairs
-        for (int i = low; i <= mid; i++) {
-
-            while (right <= high && (long long)nums[i] > 2LL * nums[right]) {
-                right++;
+        for (int i = l; i <= mid; i++)
+        {
+            while (j <= r && (long long)a[i] > 2LL * a[j])
+            {
+                j++;
             }
-            
 
-            cnt += (right - (mid + 1));
+            count += (j - (mid + 1));
         }
 
-        // Merge two sorted halves
-        vector<int> temp;
+        // Step 2: Normal Merge Sort
+        int i = l;
+        j = mid + 1;
+        int k = 0;
 
-        int left = low;
-        right = mid + 1;
+        vector<int> b(r - l + 1);
 
-        while (left <= mid && right <= high) {
-
-            if (nums[left] <= nums[right]) {
-                temp.push_back(nums[left]);
-                left++;
+        while (i <= mid && j <= r)
+        {
+            if (a[i] <= a[j])
+            {
+                b[k] = a[i];
+                i++;
             }
-            else {
-                temp.push_back(nums[right]);
-                right++;
+            else
+            {
+                b[k] = a[j];
+                j++;
             }
+            k++;
         }
 
-        while (left <= mid) {
-            temp.push_back(nums[left]);
-            left++;
+        while (i <= mid)
+        {
+            b[k] = a[i];
+            i++;
+            k++;
         }
 
-        while (right <= high) {
-            temp.push_back(nums[right]);
-            right++;
+        while (j <= r)
+        {
+            b[k] = a[j];
+            j++;
+            k++;
         }
 
-        for (int i = low; i <= high; i++) {
-            nums[i] = temp[i - low];
+        // Step 3: Copy back
+        for (k = 0; k < b.size(); k++)
+        {
+            a[l + k] = b[k];
         }
 
-        return cnt;
+        return count;
     }
 
-    int mergeSort(vector<int>& nums, int low, int high) {
+    long long mergeSort(vector<int>& a, int l, int r)
+    {
+        long long count = 0;
 
-        int cnt = 0;
+        if (l < r)
+        {
+            int mid = l + (r - l) / 2;
 
-        if (low >= high)
-            return cnt;
+            count += mergeSort(a, l, mid);
 
-        int mid = low + (high - low) / 2;
+            count += mergeSort(a, mid + 1, r);
 
-        cnt += mergeSort(nums, low, mid);
+            count += merge(a, l, mid, r);
+        }
 
-        cnt += mergeSort(nums, mid + 1, high);
-
-        cnt += merge(nums, low, mid, high);
-
-        return cnt;
+        return count;
     }
 
-    int reversePairs(vector<int>& nums) {
-
-        return mergeSort(nums, 0, nums.size() - 1);
+    int reversePairs(vector<int>& nums)
+    {
+        return (int)mergeSort(nums, 0, nums.size() - 1);
     }
 };
