@@ -20,8 +20,9 @@ public:
                 if (nums[i] == nums[j]) {
                     cnt++;
                 }
-                
+
             }
+            
 
             if (cnt > n / 3) {
                 ans.push_back(nums[i]);
