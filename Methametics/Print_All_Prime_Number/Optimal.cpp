@@ -1,5 +1,4 @@
 
-
 #include <iostream>
 using namespace std;
 
@@ -7,7 +6,7 @@ using namespace std;
 bool isPrime(int n) {
     if (n <= 1) return false;
 
-    for (int i = 2; i * i <= n; i++) {
+    for (int i = 2; i * i  < n; i++) {
         if (n % i == 0) {
             return false;
         }
@@ -18,8 +17,11 @@ bool isPrime(int n) {
 
 int main() {
     int count = 0;
+    int n;
+    cout << "Enter the upper limit: ";
+    cin >> n;
 
-    for (int i = 1; i <= 100; i++) {
+    for (int i = 1; i <= n; i++) {
 
         if (isPrime(i)) {
             cout << i << " ";
@@ -27,7 +29,8 @@ int main() {
         }
 
     }
-    cout << "\nTotal prime numbers between 1 and 100: " << count << endl;
+
+    cout << "\nTotal prime numbers between 1 and " << n << ": " << count << endl;
 
     return 0;
 }
