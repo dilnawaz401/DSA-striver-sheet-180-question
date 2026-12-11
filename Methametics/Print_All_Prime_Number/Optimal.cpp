@@ -1,30 +1,33 @@
 
-class Solution {
-public:
-    vector<int> primeTillN(int n) {
-        vector<int> isPrime(n + 1, 1);
-        vector<int> ans;
 
-        isPrime[0] = 0;
-        isPrime[1] = 0;
-        
+#include <iostream>
+using namespace std;
 
-        for (int i = 2; i * i <= n; i++) {
-            if (isPrime[i] == 1) {
-                for (int j = i * i; j <= n; j += i) {
-                    isPrime[j] = 0;
-                }
-            }
+// Prime check function
+bool isPrime(int n) {
+    if (n <= 1) return false;
 
+    for (int i = 2; i * i <= n; i++) {
+        if (n % i == 0) {
+            return false;
         }
-
-        
-        for (int i = 2; i <= n; i++) {
-            if (isPrime[i] == 1) {
-                ans.push_back(i);
-            }
-        }
-
-        return ans;
     }
-};
+
+    return true;
+}
+
+int main() {
+    int count = 0;
+
+    for (int i = 1; i <= 100; i++) {
+
+        if (isPrime(i)) {
+            cout << i << " ";
+            count++;
+        }
+
+    }
+    cout << "\nTotal prime numbers between 1 and 100: " << count << endl;
+
+    return 0;
+}
