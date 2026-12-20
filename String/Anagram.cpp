@@ -38,5 +38,6 @@ int main() {
     else
         cout << "Not Anagram";
 
+        
     return 0;
 }
