@@ -15,6 +15,7 @@ int checkString(string& s) {
             consonant++;
         }
     }
+    
 
     if(vowel > consonant)
         return 1;
