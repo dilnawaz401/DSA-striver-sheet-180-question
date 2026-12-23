@@ -10,6 +10,7 @@ int main() {
 
     vector<int> last(256, -1);
 
+    
     int left = 0;
     int maxLength = 0;
 
