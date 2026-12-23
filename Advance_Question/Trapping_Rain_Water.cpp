@@ -13,6 +13,7 @@ int trap(vector<int>& height) {
     int water = 0;
 
     while (left < right) {
+        
 
         if (height[left] <= height[right]) {
 
