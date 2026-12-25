@@ -68,6 +68,7 @@ int main() {
         for (int j = 0; j < m; j++) {
             cin >> grid[i][j];
         }
+        
     }
 
     int result = countIslands(grid);

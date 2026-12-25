@@ -14,6 +14,7 @@ int trap(vector<int>& height) {
 
     while (left < right) {
         
+        
 
         if (height[left] <= height[right]) {
 
